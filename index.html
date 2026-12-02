@@ -37,6 +37,13 @@
     .cue { font-weight: 650; font-size: .875rem; color: #215647; }
     .player { padding: 0 .85rem .85rem; }
     .player iframe { display: block; width: 100%; height: 13rem; border: 0; border-radius: .45rem; }
+    .timing { width: 100%; border-spacing: 0; border: 1px solid #dccfb7; border-radius: .85rem; overflow: hidden; background: #fffdf6; line-height: 1.4; }
+    .timing th, .timing td { padding: .65rem .85rem; text-align: left; }
+    .timing thead, .timing tfoot { color: #244a3e; background: #edf4ec; }
+    .timing tbody th { font-weight: 500; }
+    .timing tr + tr > *, .timing tbody > tr:first-child > *, .timing tfoot > tr:first-child > * { border-top: 1px solid #e7ddc9; }
+    .timing tr > :last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .timing-note { margin: .75rem 0 0; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -104,6 +111,27 @@
             <div class="player"><iframe title="Backing track for We Wish You a Merry Christmas" data-src="https://drive.google.com/file/d/1970uR54RNsQvvHdakHsvdxsjL2O_LIn3/preview" allow="autoplay"></iframe></div>
           </details></li>
       </ul>
+    </section>
+    <section aria-labelledby="show-timing">
+      <h2 id="show-timing">Show timing</h2>
+      <table class="timing" aria-labelledby="show-timing">
+        <thead>
+          <tr><th scope="col">What’s included</th><th scope="col">Time</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Ten backing tracks</th><td>15:44</td></tr>
+          <tr><th scope="row">Brown Squirrel (a cappella, estimated)</th><td>0:30–1:00</td></tr>
+          <tr><th scope="row">Great Big Moose (a cappella, estimated)</th><td>1:30–2:30</td></tr>
+          <tr><th scope="row"><strong>Total singing time</strong></th><td><strong>17:44–19:14</strong></td></tr>
+          <tr><th scope="row">Interludes, applause, and song cues</th><td>About 5:30</td></tr>
+          <tr><th scope="row">Welcome and closing thank-you</th><td>About 2:30</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Estimated total show time</th><td><strong>26–28 min</strong></td></tr>
+          <tr><th scope="row">Planned show slot</th><td>30 min</td></tr>
+        </tfoot>
+      </table>
+      <p class="timing-note">Allow about 30 seconds between songs. A 26½-minute run-through leaves 3½ minutes in the slot.</p>
     </section>
   </main>
   <script>
