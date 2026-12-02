@@ -19,50 +19,106 @@
     main { padding-block: 1rem 3rem; }
     section { margin-top: 2rem; }
     h2 { margin: 0 0 .7rem; color: #244a3e; font-size: 1.6rem; }
-    ul { list-style: none; margin: 0; padding: .1rem .9rem; background: #fffdf6; border: 1px solid #dccfb7; border-radius: .85rem; }
-    li { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-block: .4rem; line-height: 1.35; }
-    li + li { border-top: 1px solid #e7ddc9; }
-    li > span { font-weight: 620; }
-    a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; flex: none; padding-inline: .55rem; color: #215647; font-weight: 650; text-underline-offset: .18em; }
-    a:hover { background: #e6f2e8; border-radius: .45rem; }
-    a:focus-visible { outline: 3px solid #9b432a; outline-offset: 2px; border-radius: .45rem; }
+    .songbook { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.25rem; padding: .4rem .9rem; border: 1px solid #dfcaa4; border-radius: .55rem; color: inherit; font-weight: 650; text-underline-offset: .22em; }
+    .songbook:hover { background: #28534a; }
+    ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; list-style: none; margin: 0; padding: 0; }
+    @media (min-width: 42rem) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tile { min-width: 0; overflow: hidden; border: 1px solid #dccfb7; border-radius: .85rem; background: #fffdf6; }
+    .tile:has(details[open]) { grid-column: 1 / -1; }
+    .art { display: grid; place-items: center; min-height: 6rem; font-size: 3.5rem; line-height: 1; background: radial-gradient(circle at 50% 45%, var(--light), transparent 63%), var(--dark); }
+    .art > span { filter: drop-shadow(0 .2rem .25rem #0005); }
+    .song { display: grid; gap: .45rem; padding: .85rem; color: #244a3e; }
+    .song-title { font-weight: 700; line-height: 1.35; }
+    .status { color: #4e6258; font-size: .875rem; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    summary:hover { background: #edf4ec; }
+    summary:focus-visible, a:focus-visible { outline: 3px solid #bc613f; outline-offset: -3px; }
+    .cue { font-weight: 650; font-size: .875rem; color: #215647; }
+    .player { padding: 0 .85rem .85rem; }
+    .player iframe { display: block; width: 100%; height: 8rem; border: 0; border-radius: .45rem; }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap hero">
       <h1>Christmas Sing-Along</h1>
-      <p class="intro">Pick a song and play the practice track to sing along.</p>
+      <p class="intro">Choose a song to practise. A cappella songs are sung without a backing track.</p>
+      <a class="songbook" href="https://drive.google.com/file/d/1Map8nEXU08y-Ir3FnoNqY8xUWGjEbX6X/view?usp=drivesdk" target="_blank" rel="noopener">Open the songbook (PDF)</a>
     </div>
   </header>
   <main class="wrap">
     <section aria-labelledby="group-1">
       <h2 id="group-1">Christmas favourites</h2>
       <ul>
-        <li><span>Rudolph the Red-Nosed Reindeer</span><a href="https://www.youtube.com/watch?v=otu0jyo38WA" aria-label="Practise Rudolph the Red-Nosed Reindeer">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>Frosty the Snowman</span><a href="https://www.singing-bell.com/wp-content/uploads/2014/09/Frosty-the-Snowman-Singing-Bell.mp3" aria-label="Practise Frosty the Snowman">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>Santa Claus Is Coming to Town</span><a href="https://www.youtube.com/watch?v=HWv72L4wgCc" aria-label="Practise Santa Claus Is Coming to Town">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>Jingle Bell Rock</span><a href="https://youtu.be/mAmyQrM8-U0" aria-label="Practise Jingle Bell Rock">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>I Want a Hippopotamus for Christmas</span><a href="https://www.youtube.com/watch?v=VX6ULglOoYg" aria-label="Practise I Want a Hippopotamus for Christmas">Practise <span aria-hidden="true">↗</span></a></li>
+        <li class="tile" style="--dark:#743945;--light:#f8c9b3"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>🦌</span></div><span class="song"><span class="song-title">Rudolph the Red-Nosed Reindeer</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for Rudolph the Red-Nosed Reindeer" data-src="https://drive.google.com/file/d/1yj0ZlQ5kAgWuRwRY5l5E9qQMAGgcj_In/preview" allow="autoplay"></iframe></div>
+          </details></li>
+        <li class="tile" style="--dark:#234f69;--light:#b6e6f0"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>☃️</span></div><span class="song"><span class="song-title">Frosty the Snowman</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for Frosty the Snowman" data-src="https://drive.google.com/file/d/1IDQh8sk7Hh3Aj-1oJxDZggmaEtCKmLtF/preview" allow="autoplay"></iframe></div>
+          </details></li>
+        <li class="tile" style="--dark:#883b38;--light:#ffd09a"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>🎅</span></div><span class="song"><span class="song-title">Santa Claus Is Coming to Town</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for Santa Claus Is Coming to Town" data-src="https://drive.google.com/file/d/1UKjRqJtvU3H7I88748SyiZUjl7frC9Hd/preview" allow="autoplay"></iframe></div>
+          </details></li>
+        <li class="tile" style="--dark:#544471;--light:#efd3ff"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>🔔</span></div><span class="song"><span class="song-title">Jingle Bell Rock</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for Jingle Bell Rock" data-src="https://drive.google.com/file/d/1hExIqBcienKx3e4fomCVMQi3ef6ixTzm/preview" allow="autoplay"></iframe></div>
+          </details></li>
+        <li class="tile" style="--dark:#5a4471;--light:#f1bfce"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>🦛</span></div><span class="song"><span class="song-title">I Want a Hippopotamus for Christmas</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for I Want a Hippopotamus for Christmas" data-src="https://drive.google.com/file/d/17Fv21CcqrKCRmQ1gEXm4e_P6izWWjn5a/preview" allow="autoplay"></iframe></div>
+          </details></li>
       </ul>
     </section>
     <section aria-labelledby="group-2">
       <h2 id="group-2">Action songs</h2>
       <ul>
-        <li><span>Great Big Moose</span><a href="https://www.youtube.com/watch?v=S-3aOHU7E9M" aria-label="Practise Great Big Moose">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>Brown Squirrel</span><a href="https://www.youtube.com/watch?v=rfLfSk8bPZw" aria-label="Practise Brown Squirrel">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>Banana</span><a href="https://www.youtube.com/watch?v=o6gHL1LJ-HQ" aria-label="Practise Banana">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>Penguins Attention</span><a href="https://www.youtube.com/watch?v=He5Xu11HBkM" aria-label="Practise Penguins Attention">Practise <span aria-hidden="true">↗</span></a></li>
+        <li class="tile" style="--dark:#325746;--light:#d1e7ae"><div class="art" aria-hidden="true"><span>🫎</span></div><div class="song"><span class="song-title">Great Big Moose</span><span class="status">A cappella</span></div></li>
+        <li class="tile" style="--dark:#75452f;--light:#f8d6ae"><div class="art" aria-hidden="true"><span>🐿️</span></div><div class="song"><span class="song-title">Brown Squirrel</span><span class="status">A cappella</span></div></li>
+        <li class="tile" style="--dark:#71531f;--light:#f8e593"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>🍌</span></div><span class="song"><span class="song-title">Banana</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for Banana" data-src="https://drive.google.com/file/d/1KQmTllPUPmQJEXpJu8TwIyeIw6UpptNi/preview" allow="autoplay"></iframe></div>
+          </details></li>
+        <li class="tile" style="--dark:#244469;--light:#c9edff"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>🐧</span></div><span class="song"><span class="song-title">Penguins Attention</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for Penguins Attention" data-src="https://drive.google.com/file/d/1F5hC8pANIXnLwd18Calf1l8b9gB6mpF1/preview" allow="autoplay"></iframe></div>
+          </details></li>
       </ul>
     </section>
     <section aria-labelledby="group-3">
       <h2 id="group-3">Traditional carols</h2>
       <ul>
-        <li><span>Jingle Bells</span><a href="https://youtu.be/Z8-jYQhqK3s" aria-label="Practise Jingle Bells">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>Deck the Halls</span><a href="https://www.youtube.com/watch?v=tpr_9esr9Sc" aria-label="Practise Deck the Halls">Practise <span aria-hidden="true">↗</span></a></li>
-        <li><span>We Wish You a Merry Christmas</span><a href="https://www.youtube.com/watch?v=PwQEXiQNVic" aria-label="Practise We Wish You a Merry Christmas">Practise <span aria-hidden="true">↗</span></a></li>
+        <li class="tile" style="--dark:#813945;--light:#f6d2b1"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>🛷</span></div><span class="song"><span class="song-title">Jingle Bells</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for Jingle Bells" data-src="https://drive.google.com/file/d/1RpN3eQCHQiCAvUAntRuvJAML7gXh_eGL/preview" allow="autoplay"></iframe></div>
+          </details></li>
+        <li class="tile" style="--dark:#28534a;--light:#cde2a4"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>🎄</span></div><span class="song"><span class="song-title">Deck the Halls</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for Deck the Halls" data-src="https://drive.google.com/file/d/1SQjcDLR0jU-YDzR9bR6k-Le7cwXfx2S8/preview" allow="autoplay"></iframe></div>
+          </details></li>
+        <li class="tile" style="--dark:#514775;--light:#ffe2a5"><details name="practice-track">
+            <summary><div class="art" aria-hidden="true"><span>⭐</span></div><span class="song"><span class="song-title">We Wish You a Merry Christmas</span><span class="cue">▶ Play backing track</span></span></summary>
+            <div class="player"><iframe title="Backing track for We Wish You a Merry Christmas" data-src="https://drive.google.com/file/d/1970uR54RNsQvvHdakHsvdxsjL2O_LIn3/preview" allow="autoplay"></iframe></div>
+          </details></li>
       </ul>
     </section>
   </main>
+  <script>
+    for (const player of document.querySelectorAll('.tile details')) {
+      player.addEventListener('toggle', () => {
+        if (!player.open) {
+          player.querySelector('audio')?.pause();
+          const frame = player.querySelector('iframe');
+          if (frame) frame.removeAttribute('src');
+          return;
+        }
+        const frame = player.querySelector('iframe');
+        if (frame && !frame.getAttribute('src')) frame.src = frame.dataset.src;
+      });
+    }
+  </script>
 </body>
 </html>
